@@ -5278,7 +5278,7 @@ V2V.sb=function(p){var c=p.cl,l=Math.max(1,Math.min(45,parseInt(p.nv)||1)),g=p.o
  h=h.replace('<div class="cxbtns">','<div class="cxbtns"><button type="button" class="v2btn gold" data-cxshare="1">'+v2i("share",18)+"Envoyer ce build à un ami</button>");
  if(CX.sh)h=h.replace('<div class="cxctl">','<p class="cxtest">'+v2i("share",16)+'<span>Build reçu par lien : c\'est celui d\'un ami. Il ne change rien à ton perso.</span></p><div class="cxctl">');return h}})();
 /* --- nouvelle version disponible --- */
-var CXVER="153",CXVT=0;
+var CXVER="154",CXVT=0;
 function cxVer(){if(CXVER.indexOf("__")==0||location.protocol!="https:"||Date.now()-CXVT<3e5)return;CXVT=Date.now();
  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&(+j.v>+CXVER)&&!$("cxup")){window.CXVNEW=String(j.v);var d=document.createElement("div");d.id="cxup";d.setAttribute("role","status");d.innerHTML='<span>'+v2i("star",18)+'<b>Nouvelle mise à jour du site disponible</b></span><button type="button" class="v2btn gold sm" data-cxup="1">Mettre à jour</button>';document.body.appendChild(d)}}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState=="visible")cxVer()});setTimeout(cxVer,4000);
@@ -10347,5 +10347,73 @@ if(typeof v2draw=="function"){var _d85=v2draw;v2draw=function(){var r=_d85.apply
 if(typeof v2crumb=="function"){var _c85=v2crumb;v2crumb=function(){var r=_c85.apply(this,arguments);try{var lb=D.querySelector("#v2crumb .lybtns");if(lb&&!lb.querySelector("[data-fx]"))after()}catch(e){}return r}}
 apply();W.FX85={after:after,set:function(v){ON=!!v;apply()}};
 })()}catch(e){try{console.error(e)}catch(x){}}
+</script>
+<script>
+/* ===== v154 : Saison 2, récap officiel : bandeau, mise en avant accueil et fenêtre ===== */
+try{AGE.unshift({id:"s2fr",tags:["officiel","contenu","classes"],t:"Saison 2 : récap officiel et calendrier",
+sum:"Aperçu de la Saison 2 publié le 11 décembre : classe Bagarreur le 16 décembre, nouveaux donjons, Abysses, logement, et le code cadeau SEASON2CELEBRATION.",
+det:["Nouvelle classe : le Bagarreur (Brawler en anglais), le 16 décembre. Il combat au corps à corps avec des gantelets, inflige uniquement des dégâts, gagne de la rage à chaque coup, puis entre en frénésie quand sa jauge est pleine.",
+"Aide à la progression : trois aides, utilisables une fois par compte, pour rattraper la saison.",
+"Emplacements de personnage : un cinquième gratuit, puis neuf au maximum avec les achats.",
+"Arcanes : un sixième emplacement le 16 décembre, et cinq nouveaux effets d'ensemble.",
+"Transcendance : Temple englouti de la vie le 16 décembre, et un nouveau tableau de Daevanion pour Marchutan.",
+"Donjons et Abysses : Berceau du néant, Nid de la Dramata mourante, Salle des illusions, Île du souffle azur, Calice de Muspel, Miroir du désir écarlate, Abysses intermédiaires, corridors réaménagés et le mode Battle Royale Outland.",
+"Logement : un domaine personnel, sans effet sur la puissance, pour 1 000 000 de kinah liés.",
+"Équipement : équipement héroïque améliorable jusqu'à +20, et broches à partir du 13 janvier.",
+"Critère d'accès : la puissance de combat remplace le niveau d'objet pour certains contenus.",
+"Code cadeau : SEASON2CELEBRATION, valable du 11 décembre 2026 jusqu'à la maintenance du 10 mars 2027."],
+wk:"Semaine du 7 décembre",dy:["d11"],dd:"11",mm:"déc.",src:"https://aion2.fr/actualite.html?slug=apercu-de-la-saison-2-toutes-les-nouveautes-et-le-calendrier-officiel"})}catch(e){}
+
+var S2CAL=[["16 déc. 2026","Berceau du néant (normal 180 000 ; difficile 220 000). Temple englouti de la vie, palier 1 (180 000) et palier 2 (210 000)."],
+["23 déc. 2026","Nid de la Dramata mourante (normal 180 000 ; difficile 220 000)."],
+["30 déc. 2026","Abysses intermédiaires (environ 200 000). Battle Royale Outland (niveau 45 et plus)."],
+["13 janv. 2027","Salle des illusions (normal 200 000 ; difficile 220 000). Logement."],
+["20 janv. 2027","Île du souffle azur (normal 200 000 ; difficile 220 000)."],
+["27 janv. 2027","Calice de Muspel, raid à 10 joueurs (facile 280 000 ; normal 320 000 ; difficile 360 000)."],
+["3 févr. 2027","Miroir du désir écarlate : palier 1 (240 000), palier 2 (270 000), palier 3 (300 000, ouverture plus tard)."]];
+var S2REW=["1 ticket de la Forge abyssale (une entrée de plus à Ludra)","25 Pierres d'esprit de résurrection","5 Pierres de synchronisation (uniques)","1 coffre de sélection de matériaux de courroux","1 coffre de sélection de Théostone rare","5 clés de Cube caché","20 coffres de familier de croissance","20 coffres de lien d'Ascension","10 coffres d'apparence (10 tirages chacun)"];
+var S2CODE="SEASON2CELEBRATION";
+
+function s2Css(){if(document.getElementById("s2css"))return;var s=document.createElement("style");s.id="s2css";s.textContent=
+".s2b{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-width:0;margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1.5px solid #e3c06e;background:linear-gradient(120deg,#3b1020,#1b0912 70%);color:#f3e6c8;cursor:pointer;font:inherit;text-align:left}"+
+".s2b .s2n{flex:1 1 auto;min-width:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}.s2b .s2n b{display:block;color:#e9c46f;font-size:15px}"+
+".s2b .s2g{flex:none;padding:6px 10px;border-radius:8px;background:#e3c06e;color:#2a1a08;font-weight:700;font-size:13px;white-space:nowrap}"+
+".s2c{box-sizing:border-box;width:100%;min-width:0;margin:0 0 12px;padding:14px;border-radius:12px;border:1px solid #b8913f;background:linear-gradient(135deg,#2a1a0c,#120a06);color:#f3e6c8;overflow:hidden}"+
+".s2c .s2k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c99a3a}.s2c h3{margin:2px 0 6px;color:#e9c46f;font-size:18px;overflow-wrap:anywhere}"+
+".s2c p{margin:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.s2c ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.45}"+
+".s2row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.s2row code{background:#0008;border:1px dashed #c99a3a;border-radius:8px;padding:6px 10px;color:#f3e6c8;font-size:14px;overflow-wrap:anywhere;max-width:100%}"+
+".s2btn{padding:7px 12px;border-radius:8px;border:1px solid #e3c06e;background:transparent;color:#e9c46f;font:inherit;font-size:14px;cursor:pointer}.s2btn.on{background:#e3c06e;color:#2a1a08;font-weight:700}"+
+"#s2pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;background:rgba(0,0,0,.72)}"+
+"#s2pop .s2w{position:relative;box-sizing:border-box;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:16px;border-radius:14px;border:1.5px solid #b8913f;background:#140c08;color:#f3e6c8}"+
+"#s2pop h2{margin:0 30px 4px 0;color:#e9c46f;font-size:20px;overflow-wrap:anywhere}#s2pop h3{margin:14px 0 6px;color:#e9c46f;font-size:16px}"+
+"#s2pop .s2x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid #e3c06e;background:#120a06;color:#e9c46f;font-size:20px;line-height:1;cursor:pointer}"+
+"#s2pop ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}#s2pop li{margin:0 0 4px;overflow-wrap:anywhere}"+
+"#s2pop table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}#s2pop td{padding:6px 4px;border-top:1px solid #4a3418;vertical-align:top;overflow-wrap:anywhere}#s2pop td:first-child{width:36%;color:#e9c46f}"+
+"#s2pop .s2src{margin-top:12px;font-size:12px;opacity:.8;overflow-wrap:anywhere}"+
+"@media (max-width:560px){.s2b{flex-wrap:wrap}.s2b .s2g{width:100%;text-align:center}#s2pop td:first-child{width:38%}}";
+document.head.appendChild(s)}
+
+function s2Band(){s2Css();return'<button type="button" class="s2b" data-s2p="1" aria-haspopup="dialog"><span class="s2n"><b>Saison 2 : mercredi 16 décembre</b>Récap, calendrier officiel et code cadeau</span><span class="s2g">Voir le récap →</span></button>'}
+
+function s2Card(){s2Css();return'<section class="s2c" aria-label="Saison 2"><div class="s2k">À la une · Saison 2</div><h3>Le Bagarreur arrive le 16 décembre</h3>'+
+'<p>Nouvelle classe au corps à corps, nouveaux donjons, un sixième emplacement d\'Arcana et un cinquième emplacement de personnage gratuit.</p>'+
+'<div class="s2row"><span>Code cadeau :</span><code>'+S2CODE+'</code><button type="button" class="s2btn" data-s2cp="1">Copier</button><button type="button" class="s2btn on" data-s2p="1">Voir le récap</button></div></section>'}
+
+function s2Pop(){s2Css();var o=document.getElementById("s2pop");if(o)o.remove();
+var w=document.createElement("div");w.id="s2pop";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","Récap de la Saison 2");
+w.innerHTML='<div class="s2w"><button type="button" class="s2x" data-s2x="1" aria-label="Fermer">×</button>'+
+'<h2>Saison 2 : récap officiel</h2><p style="margin:0 0 4px;font-size:14px">Mercredi 16 décembre 2026 · nouvelle classe Bagarreur (Brawler)</p>'+
+'<h3>Nouveautés</h3><ul>'+["Classe Bagarreur (16 déc.) : combat au corps à corps avec des gantelets. Chaque coup donne de la rage, et une jauge pleine déclenche la frénésie.","Aide à la progression : trois aides, une fois par compte.","Emplacements de personnage : un cinquième gratuit, puis neuf au maximum avec les achats.","Arcanes : un sixième emplacement (16 déc.) et cinq nouveaux effets d'ensemble.","Transcendance : Temple englouti de la vie (16 déc.) et tableau de Daevanion de Marchutan.","Logement : domaine personnel, 1 000 000 de kinah liés, sans effet sur la puissance (13 janv.).","Équipement héroïque +20 et broches à partir du 13 janvier.","La puissance de combat remplace le niveau d'objet pour certains contenus."].map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+
+'<h3>Calendrier officiel (puissance minimale)</h3><table>'+S2CAL.map(function(x){return"<tr><td>"+esc(x[0])+"</td><td>"+esc(x[1])+"</td></tr>"}).join("")+'</table>'+
+'<h3>Code cadeau : '+S2CODE+'</h3><p style="font-size:13px;margin:0 0 6px">Valable du 11 décembre 2026 jusqu\'à la maintenance du 10 mars 2027. Récompenses toutes liées au compte :</p><ul>'+S2REW.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+
+'<p class="s2src">Source : aion2.fr, fansite non officiel (aperçu du 11 décembre 2026). Les chiffres marqués d\'un astérisque dans la source sont prévisionnels. L\'annonce officielle de NCSoft fait foi.</p></div>';
+document.body.appendChild(w);w.addEventListener("click",function(e){if(e.target===w||e.target.closest("[data-s2x]"))w.remove()})}
+
+function s2Inject(){var A=document.getElementById("v2app");if(!A||typeof VS=="undefined"||VS.v!="today"||A.querySelector(".s2b"))return;A.insertAdjacentHTML("afterbegin",s2Band()+s2Card())}
+(function(){var o=v2draw;v2draw=function(){var r=o.apply(this,arguments);try{s2Inject()}catch(e){}return r}})();
+
+document.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest("[data-s2p]");if(t){e.preventDefault();s2Pop();return}
+var c=e.target&&e.target.closest&&e.target.closest("[data-s2cp]");if(c&&navigator.clipboard){navigator.clipboard.writeText(S2CODE).then(function(){c.textContent="Copié ✓"}).catch(function(){})}},true);
+document.addEventListener("keydown",function(e){if(e.key=="Escape"){var o=document.getElementById("s2pop");if(o)o.remove()}});
 </script>
 <script>V2BOOT=0;try{v2draw()}catch(e){}</script><script>try{if("serviceWorker" in navigator&&location.protocol=="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}</script></body></html>
