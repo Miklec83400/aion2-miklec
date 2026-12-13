@@ -5278,7 +5278,7 @@ V2V.sb=function(p){var c=p.cl,l=Math.max(1,Math.min(45,parseInt(p.nv)||1)),g=p.o
  h=h.replace('<div class="cxbtns">','<div class="cxbtns"><button type="button" class="v2btn gold" data-cxshare="1">'+v2i("share",18)+"Envoyer ce build à un ami</button>");
  if(CX.sh)h=h.replace('<div class="cxctl">','<p class="cxtest">'+v2i("share",16)+'<span>Build reçu par lien : c\'est celui d\'un ami. Il ne change rien à ton perso.</span></p><div class="cxctl">');return h}})();
 /* --- nouvelle version disponible --- */
-var CXVER="154",CXVT=0;
+var CXVER="155",CXVT=0;
 function cxVer(){if(CXVER.indexOf("__")==0||location.protocol!="https:"||Date.now()-CXVT<3e5)return;CXVT=Date.now();
  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&(+j.v>+CXVER)&&!$("cxup")){window.CXVNEW=String(j.v);var d=document.createElement("div");d.id="cxup";d.setAttribute("role","status");d.innerHTML='<span>'+v2i("star",18)+'<b>Nouvelle mise à jour du site disponible</b></span><button type="button" class="v2btn gold sm" data-cxup="1">Mettre à jour</button>';document.body.appendChild(d)}}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState=="visible")cxVer()});setTimeout(cxVer,4000);
@@ -10349,30 +10349,16 @@ apply();W.FX85={after:after,set:function(v){ON=!!v;apply()}};
 })()}catch(e){try{console.error(e)}catch(x){}}
 </script>
 <script>
-/* ===== v154 : Saison 2, récap officiel : bandeau, mise en avant accueil et fenêtre ===== */
-try{AGE.unshift({id:"s2fr",tags:["officiel","contenu","classes"],t:"Saison 2 : récap officiel et calendrier",
-sum:"Aperçu de la Saison 2 publié le 11 décembre : classe Bagarreur le 16 décembre, nouveaux donjons, Abysses, logement, et le code cadeau SEASON2CELEBRATION.",
-det:["Nouvelle classe : le Bagarreur (Brawler en anglais), le 16 décembre. Il combat au corps à corps avec des gantelets, inflige uniquement des dégâts, gagne de la rage à chaque coup, puis entre en frénésie quand sa jauge est pleine.",
-"Aide à la progression : trois aides, utilisables une fois par compte, pour rattraper la saison.",
-"Emplacements de personnage : un cinquième gratuit, puis neuf au maximum avec les achats.",
-"Arcanes : un sixième emplacement le 16 décembre, et cinq nouveaux effets d'ensemble.",
-"Transcendance : Temple englouti de la vie le 16 décembre, et un nouveau tableau de Daevanion pour Marchutan.",
-"Donjons et Abysses : Berceau du néant, Nid de la Dramata mourante, Salle des illusions, Île du souffle azur, Calice de Muspel, Miroir du désir écarlate, Abysses intermédiaires, corridors réaménagés et le mode Battle Royale Outland.",
-"Logement : un domaine personnel, sans effet sur la puissance, pour 1 000 000 de kinah liés.",
-"Équipement : équipement héroïque améliorable jusqu'à +20, et broches à partir du 13 janvier.",
-"Critère d'accès : la puissance de combat remplace le niveau d'objet pour certains contenus.",
-"Code cadeau : SEASON2CELEBRATION, valable du 11 décembre 2026 jusqu'à la maintenance du 10 mars 2027."],
-wk:"Semaine du 7 décembre",dy:["d11"],dd:"11",mm:"déc.",src:"https://aion2.fr/actualite.html?slug=apercu-de-la-saison-2-toutes-les-nouveautes-et-le-calendrier-officiel"})}catch(e){}
-
-var S2CAL=[["16 déc. 2026","Berceau du néant (normal 180 000 ; difficile 220 000). Temple englouti de la vie, palier 1 (180 000) et palier 2 (210 000)."],
-["23 déc. 2026","Nid de la Dramata mourante (normal 180 000 ; difficile 220 000)."],
-["30 déc. 2026","Abysses intermédiaires (environ 200 000). Battle Royale Outland (niveau 45 et plus)."],
-["13 janv. 2027","Salle des illusions (normal 200 000 ; difficile 220 000). Logement."],
-["20 janv. 2027","Île du souffle azur (normal 200 000 ; difficile 220 000)."],
-["27 janv. 2027","Calice de Muspel, raid à 10 joueurs (facile 280 000 ; normal 320 000 ; difficile 360 000)."],
-["3 févr. 2027","Miroir du désir écarlate : palier 1 (240 000), palier 2 (270 000), palier 3 (300 000, ouverture plus tard)."]];
-var S2REW=["1 ticket de la Forge abyssale (une entrée de plus à Ludra)","25 Pierres d'esprit de résurrection","5 Pierres de synchronisation (uniques)","1 coffre de sélection de matériaux de courroux","1 coffre de sélection de Théostone rare","5 clés de Cube caché","20 coffres de familier de croissance","20 coffres de lien d'Ascension","10 coffres d'apparence (10 tirages chacun)"];
-var S2CODE="SEASON2CELEBRATION";
+/* ===== v155 : Saison 2, récap complet (aperçu officiel NCSoft du 11 décembre) : bandeau, accueil, fenêtre à sections ===== */
+try{AGE.unshift({id:"s2fr",tags:["officiel","contenu","classes"],t:"Saison 2 : récap complet et calendrier officiel",
+sum:"Aperçu officiel de la Saison 2 (11 décembre) : Bagarreur le 16 décembre, aides de progression, Arcanes, nouveaux donjons, Abysses, logement et code cadeau SEASON2CELEBRATION.",
+det:["Bagarreur (Brawler) : classe de dégâts au corps à corps avec des gantelets. Chaque coup donne de la rage ; une jauge pleine déclenche la frénésie.",
+"Aides de progression : trois aides, une fois par compte, dès le niveau 10 ; équipement de soutien et ticket express après le niveau 45.",
+"Critère d'accès : à partir du 16 décembre, la puissance de combat remplace le niveau d'objet. Premiers donjons à 180 000.",
+"Arcanes : 6e emplacement (Balance) le 16 décembre, et cinq nouveaux effets d'ensemble.",
+"Calendrier : Berceau du néant et Temple englouti (16 déc.), Nid de la Dramata (23 déc.), Abysses intermédiaires et Battle Royale Outland (30 déc.), Salle des illusions et logement (13 janv.), Île du souffle azur (20 janv.), Calice de Muspel (27 janv.), Miroir écarlate (3 févr.).",
+"Code cadeau : SEASON2CELEBRATION, du 11 décembre 2026 au 10 mars 2027, neuf récompenses liées au compte."],
+wk:"Semaine du 7 décembre",dy:["d11"],dd:"11",mm:"déc.",src:"https://aion2.plaync.com/fr-fr/board/notice/view?articleId=6b04ef1679a2358f55751233"})}catch(e){}
 
 function s2Css(){if(document.getElementById("s2css"))return;var s=document.createElement("style");s.id="s2css";s.textContent=
 ".s2b{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-width:0;margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1.5px solid #e3c06e;background:linear-gradient(120deg,#3b1020,#1b0912 70%);color:#f3e6c8;cursor:pointer;font:inherit;text-align:left}"+
@@ -10380,33 +10366,83 @@ function s2Css(){if(document.getElementById("s2css"))return;var s=document.creat
 ".s2b .s2g{flex:none;padding:6px 10px;border-radius:8px;background:#e3c06e;color:#2a1a08;font-weight:700;font-size:13px;white-space:nowrap}"+
 ".s2c{box-sizing:border-box;width:100%;min-width:0;margin:0 0 12px;padding:14px;border-radius:12px;border:1px solid #b8913f;background:linear-gradient(135deg,#2a1a0c,#120a06);color:#f3e6c8;overflow:hidden}"+
 ".s2c .s2k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c99a3a}.s2c h3{margin:2px 0 6px;color:#e9c46f;font-size:18px;overflow-wrap:anywhere}"+
-".s2c p{margin:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.s2c ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.45}"+
+".s2c p{margin:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}"+
 ".s2row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.s2row code{background:#0008;border:1px dashed #c99a3a;border-radius:8px;padding:6px 10px;color:#f3e6c8;font-size:14px;overflow-wrap:anywhere;max-width:100%}"+
 ".s2btn{padding:7px 12px;border-radius:8px;border:1px solid #e3c06e;background:transparent;color:#e9c46f;font:inherit;font-size:14px;cursor:pointer}.s2btn.on{background:#e3c06e;color:#2a1a08;font-weight:700}"+
 "#s2pop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;background:rgba(0,0,0,.72)}"+
 "#s2pop .s2w{position:relative;box-sizing:border-box;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:16px;border-radius:14px;border:1.5px solid #b8913f;background:#140c08;color:#f3e6c8}"+
-"#s2pop h2{margin:0 30px 4px 0;color:#e9c46f;font-size:20px;overflow-wrap:anywhere}#s2pop h3{margin:14px 0 6px;color:#e9c46f;font-size:16px}"+
+"#s2pop h2{margin:0 36px 4px 0;color:#e9c46f;font-size:20px;overflow-wrap:anywhere}"+
 "#s2pop .s2x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid #e3c06e;background:#120a06;color:#e9c46f;font-size:20px;line-height:1;cursor:pointer}"+
+"#s2pop details{border-top:1px solid #4a3418;padding:4px 0}#s2pop summary{cursor:pointer;color:#e9c46f;font-weight:700;font-size:15px;padding:8px 0}"+
+"#s2pop .s2in{padding:0 0 8px}#s2pop h4{margin:10px 0 4px;color:#e9c46f;font-size:14px}"+
 "#s2pop ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}#s2pop li{margin:0 0 4px;overflow-wrap:anywhere}"+
-"#s2pop table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}#s2pop td{padding:6px 4px;border-top:1px solid #4a3418;vertical-align:top;overflow-wrap:anywhere}#s2pop td:first-child{width:36%;color:#e9c46f}"+
-"#s2pop .s2src{margin-top:12px;font-size:12px;opacity:.8;overflow-wrap:anywhere}"+
+"#s2pop table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px;margin-top:4px}#s2pop td{padding:6px 4px;border-top:1px solid #4a3418;vertical-align:top;overflow-wrap:anywhere}#s2pop td:first-child{width:34%;color:#e9c46f}"+
+"#s2pop .s2src{margin-top:10px;font-size:12px;opacity:.8;overflow-wrap:anywhere}"+
 "@media (max-width:560px){.s2b{flex-wrap:wrap}.s2b .s2g{width:100%;text-align:center}#s2pop td:first-child{width:38%}}";
 document.head.appendChild(s)}
 
-function s2Band(){s2Css();return'<button type="button" class="s2b" data-s2p="1" aria-haspopup="dialog"><span class="s2n"><b>Saison 2 : mercredi 16 décembre</b>Récap, calendrier officiel et code cadeau</span><span class="s2g">Voir le récap →</span></button>'}
+function s2L(a){return"<ul>"+a.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"}
+function s2T(a){return"<table>"+a.map(function(r){return"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("")+"</table>"}
+function s2D(t,h,op){return'<details'+(op?" open":"")+'><summary>'+t+'</summary><div class="s2in">'+h+'</div></details>'}
+
+var S2CODE="SEASON2CELEBRATION";
+
+function s2Band(){s2Css();return'<button type="button" class="s2b" data-s2p="1" aria-haspopup="dialog"><span class="s2n"><b>Saison 2 : mercredi 16 décembre</b>Récap complet, calendrier officiel et code cadeau</span><span class="s2g">Voir le récap →</span></button>'}
 
 function s2Card(){s2Css();return'<section class="s2c" aria-label="Saison 2"><div class="s2k">À la une · Saison 2</div><h3>Le Bagarreur arrive le 16 décembre</h3>'+
 '<p>Nouvelle classe au corps à corps, nouveaux donjons, un sixième emplacement d\'Arcana et un cinquième emplacement de personnage gratuit.</p>'+
 '<div class="s2row"><span>Code cadeau :</span><code>'+S2CODE+'</code><button type="button" class="s2btn" data-s2cp="1">Copier</button><button type="button" class="s2btn on" data-s2p="1">Voir le récap</button></div></section>'}
 
 function s2Pop(){s2Css();var o=document.getElementById("s2pop");if(o)o.remove();
+var secs=[
+s2D("Bagarreur (Brawler) · 16 décembre",
+ "<p style=\"font-size:14px;margin:0 0 4px\">Classe exclusivement DPS, au corps à corps, avec des gantelets. Tant qu'il reste debout et à portée, ses coups frappent fort.</p>"+
+ "<h4>Rage et frénésie</h4>"+s2L(["Chaque coup remplit la jauge de rage.","Jauge pleine : frénésie, avec attaques plus rapides, frappes frontales renforcées, plus de dégâts et de résistance JcE, et des compétences transformées."])+
+ "<h4>Compétences</h4>"+s2L(["Rafale : frappes rapides qui restaurent la rage.","Enchaînement circulaire : touche jusqu'à 4 ennemis ; en frénésie, réduit d'autres recharges.","Frénésie : consomme la rage pour entrer dans l'état renforcé.","Tourbillon : fonce sur la cible ; en frénésie, débloque Coup de pied fantôme.","Poing enchaîné : jusqu'à 4 ennemis et absorption de PV ; en frénésie, se déclenche même sans critique.","Coup ascendant, Poing explosif, Frappe au sol, Charge de l'épaule, Coup de pied balayeur, Rafale du typhon."])+
+ "<h4>Stigmas</h4>"+s2L(["Décharge d'énergie, Férocité, Pas éclair, Blocage concentré, Pleine puissance, Fantôme, Pulvérisation, Séisme, Rupture du flux sanguin, Fente déferlante, Bombe à retardement, Inarrêtable."])+
+ "<h4>Emplacements</h4>"+s2L(["Un cinquième emplacement de personnage gratuit par compte, neuf au maximum avec les achats."]),true)+
+s2D("Aides de progression",
+ s2L(["Trois aides, une seule fois par compte, à répartir entre un nouveau personnage et le principal.","Missions d'aide dès le niveau 10 : armes, armures, accessoires, Arcanes de départ et tickets express pour les donjons scellés et les bastions.","Équipement de soutien : deux ensembles, dont un pour un nouveau personnage prêt pour la Saison 2.","Ticket express de quêtes régionales (après le niveau 45) : termine les quêtes restantes de Verteron et d'Altgard, récompenses comprises.","Nouveaux comptes : badge de jeune pousse en activant l'aide de niveau 10. Les Daevas qui jouent avec un porteur du badge gagnent de l'énergie d'Ode en bonus.","Récompenses premium débloquées pour 100 000 kinahs."]))+
+s2D("Critère d'accès et conservation",
+ "<h4>Dès le 16 décembre</h4>"+s2L(["La puissance de combat remplace le niveau d'objet pour les expéditions, la Transcendance, le Sanctuaire et l'Épreuve d'ascension.","Les premiers donjons de la Saison 2 demandent 180 000 de puissance."])+
+ "<h4>Conservé</h4>"+s2L(["Personnages, équipements, Arcanes, ailes et apparences.","Tickets de donjon et énergie d'Ode déjà chargée.","Récompenses du Pass Daeva non récupérées : envoyées par courrier.","Les objets à date d'expiration expirent à la date prévue."])+
+ "<h4>Remis à zéro</h4>"+s2L(["Pièces du serment et pièces de la boutique du Pass Daeva : dépense-les avant le 16 décembre. Celles de la Saison 2 restent valables jusqu'au 10 mars 2027."])+
+ "<h4>Autres changements</h4>"+s2L(["Conversion en récompenses de Saison 1 des ailes, œuvres d'art et Daevanion obtenus en Saison 2.","Transfert de l'équipement unique vers l'équipement héroïque.","Classement des Abysses réinitialisé à mi-saison, avec récompenses pour chaque moitié."]))+
+s2D("Arcanes",
+ s2L(["Sixième emplacement (Balance) le 16 décembre : un ensemble de 4 pièces et un ensemble de 2 pièces peuvent être équipés en même temps.","Cinq nouveaux effets d'ensemble : Frénésie, Pureté, Châtiment, Protection et Indomptable."]))+
+s2D("Calendrier et puissance minimale",
+ s2T([["16 déc. 2026","Berceau du néant (normal 180 000 ; difficile 220 000). Temple englouti de la vie, palier 1 (180 000) et palier 2 (210 000)."],
+ ["23 déc. 2026","Nid de la Dramata mourante (normal 180 000 ; difficile 220 000)."],
+ ["30 déc. 2026","Abysses intermédiaires (environ 200 000*). Battle Royale Outland (niveau 45 et plus)."],
+ ["13 janv. 2027","Salle des illusions (normal 200 000* ; difficile 220 000*). Logement."],
+ ["20 janv. 2027","Île du souffle azur (normal 200 000* ; difficile 220 000*)."],
+ ["27 janv. 2027","Calice de Muspel, raid à 10 joueurs (facile 280 000* ; normal 320 000* ; difficile 360 000*)."],
+ ["3 févr. 2027","Miroir du désir écarlate : palier 1 (240 000*), palier 2 (270 000*), palier 3 (300 000*, plus tard)."]])+
+ "<p style=\"font-size:12px;margin:6px 0 0\">* Puissance prévisionnelle, susceptible de changer.</p>")+
+s2D("Expéditions",
+ "<h4>Berceau du néant (16 déc.) · Bakarma affligé</h4>"+s2L(["Mécanique : Bakarma se téléporte au centre avec des épées qui tournent ; tourne dans leur sens pour éviter les dégâts.","Normal (180 000) : ensemble de Bakarma affligé, Malédiction courroucée, ensemble de l'Esprit ancien (lié), œuvre unique, ailes de l'Ego mort.","Difficile (220 000) : mêmes récompenses, avec plus de chances d'équipement héroïque ; œuvre héroïque. Résurrections limitées et enrage à 4 minutes."])+
+ "<h4>Nid de la Dramata mourante (23 déc.) · Durvati</h4>"+s2L(["Mécanique : pluie empoisonnée ; attire-la sur les œufs pour les détruire avant l'éclosion.","Normal (180 000) : ensemble de Durvati, Malédiction courroucée, ensemble de l'Esprit ancien (lié), œuvre unique, ailes du nid.","Difficile (220 000) : plus de chances d'équipement héroïque ; œuvre héroïque.","L'Ode récoltée après la victoire est désormais dans les récompenses du cube."])+
+ "<h4>Salle des illusions (13 janv.) · Nathara</h4>"+s2L(["Mécanique : Nathara se divise en illusions ; en fin de combat, rapproche-en deux et élimine-les presque ensemble.","Normal (200 000*) : armes et accessoires uniques, broche, Malédiction courroucée, ensemble de l'Esprit ancien (lié), œuvre unique, ailes de l'écho illusoire.","Difficile (220 000*) : plus de chances d'équipement héroïque ; œuvre héroïque."])+
+ "<h4>Île du souffle azur (20 janv.) · Alturadon éveillé</h4>"+s2L(["Mécanique : des orbes de lumière apparaissent ; récupère-les avant que le boss ne les absorbe.","Normal (200 000*) : protections et armures uniques, broche, Malédiction courroucée, ensemble de l'Esprit ancien (lié), œuvre unique, ailes de l'éclair azur.","Difficile (220 000*) : plus de chances d'équipement héroïque ; œuvre héroïque."])+
+ "<h4>Calice de Muspel (27 janv.) · Kaldrix, raid à 10 joueurs</h4>"+s2L(["Mécanique : la lave se répand au sol ; saute pour éviter les souffles.","Récompenses annoncées : bracelet de Muspel héroïque, broche unique, matériaux héroïques et œuvre de Sanctuaire héroïque.","Le mode normal peut viser les mêmes équipements que le difficile. Le difficile ajoute un ticket de récompense garantie.","Conditions et dates de chaque mode communiquées à l'approche de la sortie."]))+
+s2D("Transcendance et Daevanion",
+ "<h4>Temple englouti de la vie (16 déc.) · Emon englouti</h4>"+s2L(["Trois boss : l'un enferme des membres du groupe dans des bulles à briser, un autre envoie des vagues à sauter.","Palier 1 (180 000) : Arcanes légendaires ou uniques. Palier 2 (210 000) : plus de chances d'Arcanes uniques. Palier 3 (240 000) : arrive plus tard."])+
+ "<h4>Tableau de Daevanion de Marchutan</h4>"+s2L(["Nouveau tableau : nœuds principaux pour les dégâts et la tolérance aux dégâts d'arme.","Les tableaux existants sont conservés. Les fragments débloquent environ 70 % du tableau.","La réinitialisation consomme d'abord les kinahs liés ; les fragments restants deviennent des pierres d'amélioration. Les fragments ne sont pas échangeables.","Les parties de Transcendance donnent une récompense garantie."])+
+ "<h4>Miroir du désir écarlate (3 févr.) · Désolation de Kromède</h4>"+s2L(["Énigme de miroirs à résoudre à plusieurs avant la fin du temps imparti.","Paliers 1 à 3 (240 000*, 270 000*, 300 000*) : Arcanes uniques. Les paliers 1 et 2 ouvrent le 3 février, le palier 3 plus tard.","Quatre nouveaux types de statistiques : Clé, Sablier, Dé et Lanterne."]))+
+s2D("Abysses",
+ "<h4>Battle Royale Outland (30 déc., niveau 45 et plus)</h4>"+s2L(["Battle Royale JcJ à 100 joueurs, réinitialisé à chaque partie : tout le monde commence au niveau 1 avec les mêmes statistiques.","Choisis tes compétences et tes stigmas avant d'entrer. Ouvre des coffres, élimine des ennemis et choisis un bonus à chaque niveau.","Le boss élite de l'île centrale donne des équipements utilisables seulement dans Outland.","Outland est facultatif. Les horaires seront annoncés à l'approche du 30 décembre. Les points d'Abysses des stigmas restent les mêmes."])+
+ "<h4>Abysses intermédiaires (30 déc., environ 200 000*)</h4>"+s2L(["Nouvelle strate où l'on se déplace en planant grâce aux courants aériens : pas de vol.","Affrontement de faction, avec le nouveau boss, le seigneur gardien Nahma enragé. Trois artefacts par strate."])+
+ "<h4>Corridors des Abysses (16 déc.)</h4>"+s2L(["Les portails de corridor des artefacts sont supprimés ; chaque faction entre depuis sa base.","Les récompenses viennent des coffres à l'intérieur du corridor, et non des monstres."]))+
+s2D("Logement (13 janvier 2027)",
+ s2L(["Domaine personnel à acheter pour 1 000 000 de kinahs liés.","Décoration avec des meubles fabriqués ; les objets vendus contre des kinahs liés seront abordables.","Tu peux inviter d'autres Daevas. Aucune statistique ni puissance de combat."]))+
+s2D("Code cadeau : "+S2CODE,
+ "<p style=\"font-size:13px;margin:0 0 6px\">À saisir en jeu. Valable du 11 décembre 2026 jusqu'à la maintenance du 10 mars 2027. Tout est lié au compte :</p>"+
+ s2T([["1","Ticket de récompense de la Forge abyssale (une entrée de plus à Ludra)"],["25","Pierres d'esprit de résurrection"],["5","Pierres de synchronisation (uniques)"],["1","Coffre de sélection de matériaux de courroux"],["1","Coffre de sélection de Théostone rare"],["5","Clés de cube caché"],["20","Coffres de familier de croissance"],["20","Coffres de lien d'Ascension"],["10","Coffres d'apparence (10 tirages chacun)"]]),true)
+].join("");
 var w=document.createElement("div");w.id="s2pop";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label","Récap de la Saison 2");
 w.innerHTML='<div class="s2w"><button type="button" class="s2x" data-s2x="1" aria-label="Fermer">×</button>'+
-'<h2>Saison 2 : récap officiel</h2><p style="margin:0 0 4px;font-size:14px">Mercredi 16 décembre 2026 · nouvelle classe Bagarreur (Brawler)</p>'+
-'<h3>Nouveautés</h3><ul>'+["Classe Bagarreur (16 déc.) : combat au corps à corps avec des gantelets. Chaque coup donne de la rage, et une jauge pleine déclenche la frénésie.","Aide à la progression : trois aides, une fois par compte.","Emplacements de personnage : un cinquième gratuit, puis neuf au maximum avec les achats.","Arcanes : un sixième emplacement (16 déc.) et cinq nouveaux effets d'ensemble.","Transcendance : Temple englouti de la vie (16 déc.) et tableau de Daevanion de Marchutan.","Logement : domaine personnel, 1 000 000 de kinah liés, sans effet sur la puissance (13 janv.).","Équipement héroïque +20 et broches à partir du 13 janvier.","La puissance de combat remplace le niveau d'objet pour certains contenus."].map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+
-'<h3>Calendrier officiel (puissance minimale)</h3><table>'+S2CAL.map(function(x){return"<tr><td>"+esc(x[0])+"</td><td>"+esc(x[1])+"</td></tr>"}).join("")+'</table>'+
-'<h3>Code cadeau : '+S2CODE+'</h3><p style="font-size:13px;margin:0 0 6px">Valable du 11 décembre 2026 jusqu\'à la maintenance du 10 mars 2027. Récompenses toutes liées au compte :</p><ul>'+S2REW.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+
-'<p class="s2src">Source : aion2.fr, fansite non officiel (aperçu du 11 décembre 2026). Les chiffres marqués d\'un astérisque dans la source sont prévisionnels. L\'annonce officielle de NCSoft fait foi.</p></div>';
+'<h2>Saison 2 : récap complet</h2><p style="margin:0 0 6px;font-size:14px">Mercredi 16 décembre 2026. Présentation officielle de NCSoft du 11 décembre, dans l\'ordre d\'arrivée en jeu.</p>'+secs+
+'<p class="s2src">Sources : annonce officielle NCSoft du 11 décembre 2026, reprise par aion2.fr (fansite non officiel). Les chiffres marqués d\'un astérisque sont prévisionnels.</p></div>';
 document.body.appendChild(w);w.addEventListener("click",function(e){if(e.target===w||e.target.closest("[data-s2x]"))w.remove()})}
 
 function s2Inject(){var A=document.getElementById("v2app");if(!A||typeof VS=="undefined"||VS.v!="today"||A.querySelector(".s2b"))return;A.insertAdjacentHTML("afterbegin",s2Band()+s2Card())}
