@@ -3714,7 +3714,11 @@ function mpImpHtml(){var c=ST.c;return'<div class="mpim"><h3>Ajouter ou mettre �
 var mpBox=document.createElement("section");mpBox.id="mpc";mpBox.setAttribute("aria-label","Mon personnage");mpBox.innerHTML='<div id="mpv"></div><div id="mpi" style="display:none"></div>';
 var _tA=document.querySelector("#tabA .bar2");_tA.parentNode.insertBefore(mpBox,_tA);
 var mpV=document.getElementById("mpv"),mpIm=document.getElementById("mpi");
-function mpDraw(){try{mpV.innerHTML=mpView();mpIm.style.display=MPOPEN?"":"none";if(MPOPEN&&!mpIm.firstChild)mpIm.innerHTML=mpImpHtml()}catch(e){mpV.innerHTML='<p class="mpn">Carte du personnage indisponible.</p>'}}
+var MPSYO=0,MPSYM="",MPSYS="";
+function mpSyncCode(){return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,p:MPD})))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function mpSyncDec(t){try{t=String(t).trim().replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";var o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o||o.v!==1||!o.p||typeof o.p!="object")return null;return o.p}catch(e){return null}}
+function mpSyncHtml(){var h='<section class="mpsy"><h3>Mes personnages sur un autre appareil</h3><p class="mpn">Sur cet appareil, copie le code. Sur l\'autre appareil, colle-le dans « Importer un code ».</p><div class="mpbar"><button type="button" class="mpb pri" data-mpsyc="1">Copier le code</button><button type="button" class="mpb" data-mpsyi="1">Importer un code</button></div>';if(MPSYS)h+='<label for="mpsyout">Code à copier</label><textarea id="mpsyout" rows="3" readonly>'+esc(MPSYS)+'</textarea>';if(MPSYO)h+='<label for="mpsyin">Code reçu d\'un autre appareil</label><textarea id="mpsyin" rows="3" placeholder="Colle ici le code…"></textarea><div class="mpbar"><button type="button" class="mpb pri" data-mpsyo="1">Importer</button></div>';return h+'<p class="mpm" aria-live="polite">'+esc(MPSYM)+'</p></section>'}
+function mpDraw(){try{mpV.innerHTML=mpView()+mpSyncHtml();mpIm.style.display=MPOPEN?"":"none";if(MPOPEN&&!mpIm.firstChild)mpIm.innerHTML=mpImpHtml()}catch(e){mpV.innerHTML='<p class="mpn">Carte du personnage indisponible.</p>'}}
 var mpP=document.createElement("div");mpP.id="mpp";mpP.setAttribute("role","dialog");mpP.setAttribute("aria-live","polite");document.body.appendChild(mpP);
 function mpShow(i){var ch=mpCur();if(!ch)return;var e=ch.eq[i];if(!e)return;var it=mpItem(e[2]),rr=e[2]?MPR[e[2]]:"",ap="";
  var ty=it.ty;if(ty){var m=ch.app.filter(function(a){return a[0]==ty||(ty=="Helm"&&a[0]=="Helmet")});if(m.length)ap=m.map(function(a){return a[1]}).join(" ou ")+(m.length>1?" (ordre non précisé)":"")}
@@ -3742,6 +3746,10 @@ document.addEventListener("click",function(e){var t=e.target,b;
  if(t.closest("[data-mpdv]")){GSUB="d";try{localStorage.setItem("s2sub","d")}catch(e2){}render();var o=document.getElementById("out");if(o)o.scrollIntoView({behavior:"smooth",block:"start"});return}
  if(t.closest("[data-mpgo]")){var cc=t.closest("[data-mpgo]").dataset.mpgo;if(cc&&cc!="1"&&ST.c!=cc){var xc2=document.querySelector('#cls [data-c="'+cc+'"]');if(xc2)xc2.click()}mpUse();mpGo();return}
  if(b=t.closest("[data-mpdel]")){if(b.dataset.sure){var a=mpList(ST.c).slice(),ch=mpCur();a.splice(a.indexOf(ch),1);MPD[ST.c]=a;MPSEL[ST.c]=0;mpSave();mpDraw()}else{b.dataset.sure=1;b.textContent="Confirmer la suppression"}return}});
+document.addEventListener("click",function(e){var t=e.target,b;
+ if(b=t.closest("[data-mpsyc]")){MPSYS=mpSyncCode();MPSYO=0;MPSYM="Code prêt. Copie-le, ou sélectionne-le dans la zone.";mpDraw();var ta=document.getElementById("mpsyout");if(ta){ta.focus();ta.select()}try{navigator.clipboard.writeText(MPSYS).then(function(){MPSYM="Code copié. Colle-le sur l'autre appareil."},function(){})}catch(x){}return}
+ if(b=t.closest("[data-mpsyi]")){MPSYO=1;MPSYS="";MPSYM="";mpDraw();return}
+ if(b=t.closest("[data-mpsyo]")){var ti=document.getElementById("mpsyin"),p=mpSyncDec(ti?ti.value:"");if(!p){MPSYM="Code non reconnu : vérifie que tu l'as collé en entier.";mpDraw();return}var n=0;Object.keys(p).forEach(function(c){if(!K[c]||!Array.isArray(p[c]))return;var arr=mpList(c).slice();p[c].forEach(function(x){if(!x||typeof x.n!="string"||!x.n)return;n++;var j=-1;arr.forEach(function(y,q){if(j<0&&y.n.toLowerCase()==x.n.toLowerCase())j=q});if(j>=0)arr[j]=x;else arr.push(x)});MPD[c]=arr;if(!MPSEL[c])MPSEL[c]=0});mpSave();MPSYO=0;MPSYM=n?n+" personnage(s) importé(s) sur cet appareil.":"Aucun personnage reconnu dans ce code.";mpDraw();if(typeof uxSync=="function")uxSync();return}});
 document.addEventListener("change",function(e){if(e.target.id=="mpphin")mpPhotoSet(e.target.files&&e.target.files[0])});
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.dataset&&d.dataset.mpk)MPO[d.dataset.mpk]=d.open},true);
 document.addEventListener("keydown",function(e){if(e.key=="Escape")mpP.style.display="none"});
@@ -5282,7 +5290,7 @@ V2V.sb=function(p){var c=p.cl,l=Math.max(1,Math.min(45,parseInt(p.nv)||1)),g=p.o
  h=h.replace('<div class="cxbtns">','<div class="cxbtns"><button type="button" class="v2btn gold" data-cxshare="1">'+v2i("share",18)+"Envoyer ce build à un ami</button>");
  if(CX.sh)h=h.replace('<div class="cxctl">','<p class="cxtest">'+v2i("share",16)+'<span>Build reçu par lien : c\'est celui d\'un ami. Il ne change rien à ton perso.</span></p><div class="cxctl">');return h}})();
 /* --- nouvelle version disponible --- */
-var CXVER="199",CXVT=0;
+var CXVER="200",CXVT=0;
 function cxVer(){if(CXVER.indexOf("__")==0||location.protocol!="https:"||Date.now()-CXVT<3e5)return;CXVT=Date.now();
  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&(+j.v>+CXVER)&&!$("cxup")){window.CXVNEW=String(j.v);var d=document.createElement("div");d.id="cxup";d.setAttribute("role","status");d.innerHTML='<span>'+v2i("star",18)+'<b>Nouvelle mise à jour du site disponible</b></span><button type="button" class="v2btn gold sm" data-cxup="1">Mettre à jour</button>';document.body.appendChild(d)}}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState=="visible")cxVer()});setTimeout(cxVer,4000);
